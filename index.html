@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>핀터레스트</title>
+
+
+<meta name="theme-color" content="#e60023">
+<style>body{font-family:sans-serif;text-align:center;padding:60px 20px}button{font-size:18px;padding:14px 28px;border:0;border-radius:12px;background:#e60023;color:#fff}</style>
+<script>
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)location.replace('https://www.pinterest.com/');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+var dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('b').hidden=false});
+function inst(){dp&&dp.prompt()}
+</script>
+
+
+
+
+
+</head>
+<body><h2>핀터레스트 앱 설치</h2>
+<button id="b" hidden onclick="inst()">설치하기</button>
+<p>설치 버튼이 안 보이면 브라우저 메뉴 → "앱 설치" / "홈 화면에 추가"를 누르세요.</p>
+<p>설치한 앱을 열면 핀터레스트로 바로 이동해요.</p>
+<p><a href="https://www.pinterest.com/">그냥 핀터레스트로 가기</a></p>
+</body></html>
